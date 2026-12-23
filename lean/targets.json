@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-113242-40F5-BhattPrimeClusterComparison",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "04371dd494f50c611e8dc58b6ed2b103d6af25b94c37d30bc8c7d395433b035b",
+      "source": {
+        "revision": "c3b5a62dfe50496ffb17ea63a0ba54c4925fc2ca",
+        "path": "README.md",
+        "sha256": "389ce4c7d1c252cb4fe22c1306311101cdec789ae354d775ae353accbdd3ee26",
+        "authors": [
+          "Jwalin Bhatt"
+        ],
+        "locator": "OEIS A402276, revision thirteen, lines five, seven and eight, comparison with the four other gap limits",
+        "prior_credit": "Jwalin Bhatt records the comparisons in A402276 and the admissible tuple bounds in A399821. His entries A399819, A401908 and A401909 include related comparisons."
+      },
+      "reading": {
+        "en": {
+          "statement": "List the primes in increasing order. For an integer gap limit $d\\ge 1$, split the list at every gap strictly larger than $d$ and nowhere else. Call each resulting maximal block a cluster and count its length in primes. Number the clusters from $1$.\n\nFor $d=2,4,6$, the first cluster has length $4,9,24$, respectively. Every later cluster has length at most $2,6,19$, respectively, so the first cluster is the unique longest in each case.\n\nFor $d=12$, the first cluster has length $30$. The second runs from $127$ through $293$ and has length $32$.",
+          "title": "When the first prime cluster is the unique longest and when the second is longer",
+          "value": "Three uniform bounds contrast with a concrete reversal already at the second cluster for limit twelve."
+        },
+        "zh": {
+          "statement": "把所有素数从小到大排列。给定正整数间隔上限 $d$，恰在相邻素数之差严格大于 $d$ 的地方断开。所得每个极大连续段称为一簇，长度为其中的素数个数。各簇从 $1$ 开始编号。\n\n当 $d$ 依次为 $2,4,6$ 时，第一簇的长度依次为 $4,9,24$。此后每簇的长度上限依次为 $2,6,19$，所以这三种情形下第一簇都是唯一的最长簇。\n\n当 $d=12$ 时，第一簇长 $30$，第二簇从 $127$ 到 $293$，长 $32$。",
+          "title": "四种间隔上限下首个素数簇的长度与后续各簇的比较",
+          "value": "前三种情形给出适用于所有后续簇的上界。上限为十二时，第二簇就比第一簇更长。"
+        }
+      }
+    }
+  }
 }
