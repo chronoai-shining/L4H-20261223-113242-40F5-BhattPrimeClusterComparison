@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "04371dd494f50c611e8dc58b6ed2b103d6af25b94c37d30bc8c7d395433b035b",
-      "source": {
-        "revision": "c3b5a62dfe50496ffb17ea63a0ba54c4925fc2ca",
-        "path": "README.md",
-        "sha256": "389ce4c7d1c252cb4fe22c1306311101cdec789ae354d775ae353accbdd3ee26",
-        "authors": [
-          "Jwalin Bhatt"
-        ],
-        "locator": "OEIS A402276, revision thirteen, lines five, seven and eight, comparison with the four other gap limits",
-        "prior_credit": "Jwalin Bhatt records the comparisons in A402276 and the admissible tuple bounds in A399821. His entries A399819, A401908 and A401909 include related comparisons."
-      },
       "reading": {
         "en": {
           "statement": "List the primes in increasing order. For an integer gap limit $d\\ge 1$, split the list at every gap strictly larger than $d$ and nowhere else. Call each resulting maximal block a cluster and count its length in primes. Number the clusters from $1$.\n\nFor $d=2,4,6$, the first cluster has length $4,9,24$, respectively. Every later cluster has length at most $2,6,19$, respectively, so the first cluster is the unique longest in each case.\n\nFor $d=12$, the first cluster has length $30$. The second runs from $127$ through $293$ and has length $32$.",
@@ -35,7 +23,43 @@
           "title": "四种间隔上限下首个素数簇的长度与后续各簇的比较",
           "value": "前三种情形给出适用于所有后续簇的上界。上限为十二时，第二簇就比第一簇更长。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Each of the first three triples gives the gap limit, the initial length and an upper bound on every subsequent length, with strict inequality from the first. At twelve the second cluster starts at prime index thirty and has final index sixty one. No assertion about the longest cluster at twelve is made.",
+        "correspondence": {
+          "conclusion": "The first three limits have the stated unique maxima. At twelve the second length is thirty two and the first is thirty.",
+          "correspondence": "The prime index starts at zero. A positive length n gives n minus one internal gaps. The left condition allows the initial index or a preceding gap above the limit. The right condition requires the following gap above the limit. Both conditions are needed for a maximal block. Singletons have no internal gaps. Each of the first three triples gives the gap limit, the initial length and an upper bound on every subsequent length, with strict inequality from the first. At twelve the second cluster starts at prime index thirty and has final index sixty one. No assertion about the longest cluster at twelve is made.",
+          "definitions": "Use all positive primes in increasing order. A gap equal to the limit is allowed. A cluster includes both endpoints and cannot be extended on either side. The first cluster starts at two.",
+          "hypotheses": "The four gap limits are two, four, six and twelve.",
+          "reviewer": "site-review-PEoyjm4LECJzWrnUyE51ZJ2MNyKnkpr2lKk2g6pSvdI",
+          "scope": "Each of the first three triples gives the gap limit, the initial length and an upper bound on every subsequent length, with strict inequality from the first. At twelve the second cluster starts at prime index thirty and has final index sixty one. No assertion about the longest cluster at twelve is made.",
+          "source_statement": "List the primes in increasing order. For an integer gap limit $d\\ge 1$, split the list at every gap strictly larger than $d$ and nowhere else. Call each resulting maximal block a cluster and count its length in primes. Number the clusters from $1$.\n\nFor $d=2,4,6$, the first cluster has length $4,9,24$, respectively. Every later cluster has length at most $2,6,19$, respectively, so the first cluster is the unique longest in each case.\n\nFor $d=12$, the first cluster has length $30$. The second runs from $127$ through $293$ and has length $32$."
+        },
+        "dependencies": "Natural numbers, the increasing enumeration of primes, consecutive gaps, finite sums and list indices.",
+        "domains": "Use all positive primes in increasing order. A gap equal to the limit is allowed. A cluster includes both endpoints and cannot be extended on either side. The first cluster starts at two.",
+        "evidence": {
+          "audit_sha256": "c35e7abe3deeacd0da52b639930cbb910674aeb431fb4e9dfec60e291b077f3f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f34ce8ed7eb96d69af53816f3bc129cd9c5329a3c5202415efbd04ef82a655eb"
+        },
+        "nonvacuity": "The first clusters for limits two, four and six end at seven, twenty three and eighty nine. The next ones begin at eleven, twenty nine and ninety seven.",
+        "preparer": "site-publication-c3b5a62dfe50496ffb17ea63a0ba54c4925fc2ca",
+        "reviewer": "site-review-PEoyjm4LECJzWrnUyE51ZJ2MNyKnkpr2lKk2g6pSvdI",
+        "source_sha256": "389ce4c7d1c252cb4fe22c1306311101cdec789ae354d775ae353accbdd3ee26",
+        "target_digest": "04371dd494f50c611e8dc58b6ed2b103d6af25b94c37d30bc8c7d395433b035b"
+      },
+      "source": {
+        "authors": [
+          "Jwalin Bhatt"
+        ],
+        "locator": "OEIS A402276, revision thirteen, lines five, seven and eight, comparison with the four other gap limits",
+        "path": "README.md",
+        "prior_credit": "Jwalin Bhatt records the comparisons in A402276 and the admissible tuple bounds in A399821. His entries A399819, A401908 and A401909 include related comparisons.",
+        "revision": "c3b5a62dfe50496ffb17ea63a0ba54c4925fc2ca",
+        "sha256": "389ce4c7d1c252cb4fe22c1306311101cdec789ae354d775ae353accbdd3ee26"
+      },
+      "state": "ready",
+      "target_digest": "04371dd494f50c611e8dc58b6ed2b103d6af25b94c37d30bc8c7d395433b035b"
     }
   }
 }

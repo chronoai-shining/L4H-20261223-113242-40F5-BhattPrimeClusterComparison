@@ -1,0 +1,153 @@
+{
+  "clauses": [
+    {
+      "excerpt": "primes",
+      "id": "primes",
+      "lean_fragment": "Nat.nth Nat.Prime i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "cluster",
+      "id": "nonempty",
+      "lean_fragment": "0 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "maximal cluster",
+      "id": "left",
+      "lean_fragment": "i = 0 ∨ bhattPrime (i - 1) + d < bhattPrime i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "consecutive gaps at most",
+      "id": "gaps",
+      "lean_fragment": "∀ j : ℕ, j + 1 < n → bhattPrime (i + j + 1) ≤ bhattPrime (i + j) + d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "maximal cluster",
+      "id": "right",
+      "lean_fragment": "bhattPrime (i + n - 1) + d < bhattPrime (i + n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "initial counts",
+      "id": "initial",
+      "lean_fragment": "bhattCluster d 0 first",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every later cluster",
+      "id": "all",
+      "lean_fragment": "∀ i n : ℕ, 0 < i → bhattCluster d i n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "unique maxima",
+      "id": "unique",
+      "lean_fragment": "n ≤ cap ∧ n < first",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4, 9 and 24",
+      "id": "two",
+      "lean_fragment": "bhattMax 2 4 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2, 6 and 19",
+      "id": "four",
+      "lean_fragment": "bhattMax 4 9 6",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2, 6 and 19",
+      "id": "six",
+      "lean_fragment": "bhattMax 6 24 19",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For limit 12, the initial count 30",
+      "id": "twelve",
+      "lean_fragment": "bhattCluster 12 0 30",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "containing 32 primes",
+      "id": "larger",
+      "lean_fragment": "bhattCluster 12 30 32",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "127 to 293",
+      "id": "endpoints",
+      "lean_fragment": "bhattPrime 30 = 127 ∧ bhattPrime 61 = 293",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c3b5a62dfe50496ffb17ea63a0ba54c4925fc2ca",
+  "reading": {
+    "en": {
+      "contribution": "Three uniform bounds contrast with a concrete reversal already at the second cluster for limit twelve.",
+      "credit": "Jwalin Bhatt records the comparisons in A402276 and the admissible tuple bounds in A399821. His entries A399819, A401908 and A401909 include related comparisons.",
+      "motivation": "How does widening the allowed gap change the advantage of the first cluster?",
+      "statement": "List the primes in increasing order. For an integer gap limit $d\\ge 1$, split the list at every gap strictly larger than $d$ and nowhere else. Call each resulting maximal block a cluster and count its length in primes. Number the clusters from $1$.\n\nFor $d=2,4,6$, the first cluster has length $4,9,24$, respectively. Every later cluster has length at most $2,6,19$, respectively, so the first cluster is the unique longest in each case.\n\nFor $d=12$, the first cluster has length $30$. The second runs from $127$ through $293$ and has length $32$.",
+      "title": "When the first prime cluster is the unique longest and when the second is longer"
+    },
+    "zh": {
+      "contribution": "前三种情形给出适用于所有后续簇的上界。上限为十二时，第二簇就比第一簇更长。",
+      "credit": "Jwalin Bhatt 在 A402276 中列出这些比较，在 A399821 中给出容许元组的上界。其条目 A399819、A401908 和 A401909 也记录了相关比较。",
+      "motivation": "放宽间隔上限后，第一簇的长度优势怎样变化？",
+      "statement": "把所有素数从小到大排列。给定正整数间隔上限 $d$，恰在相邻素数之差严格大于 $d$ 的地方断开。所得每个极大连续段称为一簇，长度为其中的素数个数。各簇从 $1$ 开始编号。\n\n当 $d$ 依次为 $2,4,6$ 时，第一簇的长度依次为 $4,9,24$。此后每簇的长度上限依次为 $2,6,19$，所以这三种情形下第一簇都是唯一的最长簇。\n\n当 $d=12$ 时，第一簇长 $30$，第二簇从 $127$ 到 $293$，长 $32$。",
+      "title": "四种间隔上限下首个素数簇的长度与后续各簇的比较"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-113242-40F5-BhattPrimeClusterComparison",
+  "review_scope": {
+    "boundary_cases": "Each of the first three triples gives the gap limit, the initial length and an upper bound on every subsequent length, with strict inequality from the first. At twelve the second cluster starts at prime index thirty and has final index sixty one. No assertion about the longest cluster at twelve is made.",
+    "correspondence": {
+      "conclusion": "The first three limits have the stated unique maxima. At twelve the second length is thirty two and the first is thirty.",
+      "correspondence": "The prime index starts at zero. A positive length n gives n minus one internal gaps. The left condition allows the initial index or a preceding gap above the limit. The right condition requires the following gap above the limit. Both conditions are needed for a maximal block. Singletons have no internal gaps. Each of the first three triples gives the gap limit, the initial length and an upper bound on every subsequent length, with strict inequality from the first. At twelve the second cluster starts at prime index thirty and has final index sixty one. No assertion about the longest cluster at twelve is made.",
+      "definitions": "Use all positive primes in increasing order. A gap equal to the limit is allowed. A cluster includes both endpoints and cannot be extended on either side. The first cluster starts at two.",
+      "hypotheses": "The four gap limits are two, four, six and twelve.",
+      "reviewer": "site-review-PEoyjm4LECJzWrnUyE51ZJ2MNyKnkpr2lKk2g6pSvdI",
+      "scope": "Each of the first three triples gives the gap limit, the initial length and an upper bound on every subsequent length, with strict inequality from the first. At twelve the second cluster starts at prime index thirty and has final index sixty one. No assertion about the longest cluster at twelve is made.",
+      "source_statement": "List the primes in increasing order. For an integer gap limit $d\\ge 1$, split the list at every gap strictly larger than $d$ and nowhere else. Call each resulting maximal block a cluster and count its length in primes. Number the clusters from $1$.\n\nFor $d=2,4,6$, the first cluster has length $4,9,24$, respectively. Every later cluster has length at most $2,6,19$, respectively, so the first cluster is the unique longest in each case.\n\nFor $d=12$, the first cluster has length $30$. The second runs from $127$ through $293$ and has length $32$."
+    },
+    "dependencies": "Natural numbers, the increasing enumeration of primes, consecutive gaps, finite sums and list indices.",
+    "domains": "Use all positive primes in increasing order. A gap equal to the limit is allowed. A cluster includes both endpoints and cannot be extended on either side. The first cluster starts at two.",
+    "nonvacuity": "The first clusters for limits two, four and six end at seven, twenty three and eighty nine. The next ones begin at eleven, twenty nine and ninety seven.",
+    "preparer": "site-publication-c3b5a62dfe50496ffb17ea63a0ba54c4925fc2ca",
+    "reviewer": "site-review-PEoyjm4LECJzWrnUyE51ZJ2MNyKnkpr2lKk2g6pSvdI",
+    "source_sha256": "389ce4c7d1c252cb4fe22c1306311101cdec789ae354d775ae353accbdd3ee26",
+    "target_digest": "04371dd494f50c611e8dc58b6ed2b103d6af25b94c37d30bc8c7d395433b035b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jwalin Bhatt"
+    ],
+    "locator": "OEIS A402276, revision thirteen, lines five, seven and eight, comparison with the four other gap limits",
+    "path": "README.md",
+    "prior_credit": "Jwalin Bhatt records the comparisons in A402276 and the admissible tuple bounds in A399821. His entries A399819, A401908 and A401909 include related comparisons.",
+    "revision": "c3b5a62dfe50496ffb17ea63a0ba54c4925fc2ca",
+    "sha256": "389ce4c7d1c252cb4fe22c1306311101cdec789ae354d775ae353accbdd3ee26"
+  },
+  "source_digest": "389ce4c7d1c252cb4fe22c1306311101cdec789ae354d775ae353accbdd3ee26",
+  "sources": {
+    "README.md": {
+      "sha256": "389ce4c7d1c252cb4fe22c1306311101cdec789ae354d775ae353accbdd3ee26"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Nat.Nth\n\nnoncomputable def bhattPrime (i : ℕ) : ℕ := Nat.nth Nat.Prime i\n\ndef bhattCluster (d i n : ℕ) : Prop :=\n  0 < n ∧\n  (i = 0 ∨ bhattPrime (i - 1) + d < bhattPrime i) ∧\n  (∀ j : ℕ, j + 1 < n → bhattPrime (i + j + 1) ≤ bhattPrime (i + j) + d) ∧\n  bhattPrime (i + n - 1) + d < bhattPrime (i + n)\n\ndef bhattMax (d first cap : ℕ) : Prop :=\n  bhattCluster d 0 first ∧\n  ∀ i n : ℕ, 0 < i → bhattCluster d i n → n ≤ cap ∧ n < first\n\ndef wishpool_target_prop : Prop :=\n  bhattMax 2 4 2 ∧ bhattMax 4 9 6 ∧ bhattMax 6 24 19 ∧\n  bhattCluster 12 0 30 ∧ bhattCluster 12 30 32 ∧\n  bhattPrime 30 = 127 ∧ bhattPrime 61 = 293\n",
+    "state": "preparing",
+    "target_digest": "04371dd494f50c611e8dc58b6ed2b103d6af25b94c37d30bc8c7d395433b035b"
+  },
+  "target_id": "proposition"
+}
